@@ -1,0 +1,6 @@
+run/
+ci_run/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+*.loco

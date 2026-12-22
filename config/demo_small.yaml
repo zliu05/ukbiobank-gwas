@@ -1,0 +1,39 @@
+# Simulated cohort for the demo. Nothing here is UK Biobank data.
+simulation:
+  n_samples: 5000
+  n_variants: 50000
+  n_causal: 50
+  h2: 0.30
+  n_populations: 3
+  fst: 0.02
+  pop_weights: [0.70, 0.20, 0.10]
+  frac_sib_pairs: 0.08
+  missing_rate: 0.002
+  frac_bad_variants: 0.01
+  rare_fraction: 0.25
+  n_pcs: 10
+  pca_thin: 4
+  trait_mean: 168.0
+  trait_sd: 7.3
+  sex_effect: 13.0
+  array_effect: 0.15
+  ancestry_r2: 0.02
+  age_effect: -0.04
+  seed: 2026
+
+qc:
+  maf: 0.01          # plink2 --maf
+  geno: 0.02         # plink2 --geno
+  hwe: 1.0e-15       # plink2 --hwe
+  mind: 0.02         # plink2 --mind
+  step1_maf: 0.01
+  step1_geno: 0.01
+  step1_max_variants: 20000
+  seed: 7
+
+regenie:
+  binary: regenie
+  bsize_step1: 1000
+  bsize_step2: 400
+  threads: 2
+  apply_rint: false

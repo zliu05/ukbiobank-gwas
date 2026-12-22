@@ -1,0 +1,125 @@
+{
+  "config_file": "config/demo_small.yaml",
+  "regenie_used": true,
+  "simulation": {
+    "config": {
+      "n_samples": 5000,
+      "n_variants": 50000,
+      "n_causal": 50,
+      "h2": 0.3,
+      "n_populations": 3,
+      "fst": 0.02,
+      "pop_weights": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "frac_sib_pairs": 0.08,
+      "missing_rate": 0.002,
+      "frac_bad_variants": 0.01,
+      "rare_fraction": 0.25,
+      "n_pcs": 10,
+      "pca_thin": 4,
+      "trait_mean": 168.0,
+      "trait_sd": 7.3,
+      "sex_effect": 13.0,
+      "array_effect": 0.15,
+      "ancestry_r2": 0.02,
+      "age_effect": -0.04,
+      "seed": 2026
+    },
+    "n_sib_pairs": 200,
+    "n_bad_variants": 495,
+    "n_rare_variants": 10875,
+    "observed_trait_sd": 9.79680883484985,
+    "observed_null_trait_sd": 9.836085978642156,
+    "realised_h2_causal": 0.1267132183276481,
+    "realised_pc1_r2_trait": 0.01999999999999996,
+    "realised_pc1_r2_null_trait": 0.01999999999999996,
+    "pc1_var_explained": 0.013649307321287244,
+    "pc_population_r2": 0.9844455985662597
+  },
+  "qc": {
+    "thresholds": {
+      "maf": 0.01,
+      "geno": 0.02,
+      "hwe": 1e-15,
+      "mind": 0.02,
+      "step1_maf": 0.01,
+      "step1_geno": 0.01,
+      "step1_max_variants": 20000,
+      "seed": 7
+    },
+    "n_variants": 50000,
+    "n_samples": 5000,
+    "variants_failing_maf": 10875,
+    "variants_failing_geno": 495,
+    "variants_failing_hwe": 89,
+    "variants_pass": 38739,
+    "samples_failing_mind": 0,
+    "step1_variants": 20000
+  },
+  "analyses": {
+    "primary": {
+      "n_tested": 38739,
+      "n_causal_simulated": 50,
+      "n_causal_tested": 50,
+      "allele_orientation_mismatches": 0,
+      "lambda_gc": 1.0068,
+      "n_lead_hits": 12,
+      "n_lead_hits_causal": 12,
+      "n_lead_hits_noncausal": 0,
+      "power_at_threshold": 0.24,
+      "beta_pearson_r_detected": 0.9538,
+      "beta_sign_concordance_detected": 1.0,
+      "median_abs_beta_error_detected": 0.6693,
+      "beta_pearson_r_all_causal": 0.9536
+    },
+    "null": {
+      "n_tested": 38739,
+      "lambda_gc": 0.9829,
+      "frac_p_below_0.05": 0.0487,
+      "frac_p_below_0.001": 0.00114,
+      "n_genome_wide_significant": 0,
+      "ks_uniform_p": 0.3435
+    },
+    "ols_pcs": {
+      "n_tested": 38739,
+      "n_causal_simulated": 50,
+      "n_causal_tested": 50,
+      "allele_orientation_mismatches": 0,
+      "lambda_gc": 1.0093,
+      "n_lead_hits": 12,
+      "n_lead_hits_causal": 12,
+      "n_lead_hits_noncausal": 0,
+      "power_at_threshold": 0.24,
+      "beta_pearson_r_detected": 0.9547,
+      "beta_sign_concordance_detected": 1.0,
+      "median_abs_beta_error_detected": 0.6769,
+      "beta_pearson_r_all_causal": 0.9522
+    },
+    "ols_naive": {
+      "n_tested": 38739,
+      "n_causal_simulated": 50,
+      "n_causal_tested": 50,
+      "allele_orientation_mismatches": 0,
+      "lambda_gc": 2.82,
+      "n_lead_hits": 40,
+      "n_lead_hits_causal": 12,
+      "n_lead_hits_noncausal": 28,
+      "power_at_threshold": 0.24,
+      "beta_pearson_r_detected": 0.9149,
+      "beta_sign_concordance_detected": 1.0,
+      "median_abs_beta_error_detected": 0.6417,
+      "beta_pearson_r_all_causal": 0.8976
+    }
+  },
+  "timings_s": {
+    "simulate_s": 42.5,
+    "qc_s": 2.4,
+    "regenie_primary_s": 97.9,
+    "regenie_null_s": 93.9,
+    "ols_s": 8.8,
+    "total_s": 249.4
+  }
+}

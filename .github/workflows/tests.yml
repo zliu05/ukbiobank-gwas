@@ -1,0 +1,21 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - name: install regenie
+        run: |
+          curl -sL -o regenie.zip https://github.com/rgcgithub/regenie/releases/download/v4.1/regenie_v4.1.gz_x86_64_Linux.zip
+          unzip -q regenie.zip
+          sudo install -m 0755 regenie_v4.1.gz_x86_64_Linux /usr/local/bin/regenie
+          regenie --version
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: run the small demo end to end
+        run: python -m ukbgwas.pipeline --config config/ci_tiny.yaml --outdir ci_run
+      - uses: actions/upload-artifact@v6
+        with: {name: ci-demo-outputs, path: ci_run/}
